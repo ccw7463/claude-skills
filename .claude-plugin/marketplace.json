@@ -1,0 +1,19 @@
+{
+  "name": "claude-skills",
+  "owner": {
+    "name": "ccw7463"
+  },
+  "description": "ccw7463의 개인 재사용 Claude Code 스킬 모음",
+  "version": "1.0.0",
+  "plugins": [
+    {
+      "name": "docs-to-notion",
+      "source": "./docs-to-notion",
+      "description": "로컬 docs 마크다운을 지정한 노션 위치에 날짜별 페이지 트리로 업로드",
+      "version": "1.0.0",
+      "author": {
+        "name": "ccw7463"
+      }
+    }
+  ]
+}

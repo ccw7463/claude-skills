@@ -1,0 +1,11 @@
+{
+  "name": "docs-to-notion",
+  "description": "로컬 docs 마크다운을 지정한 노션 위치에 날짜별 페이지 트리로 업로드",
+  "version": "1.0.0",
+  "author": {
+    "name": "ccw7463"
+  },
+  "homepage": "https://github.com/ccw7463/claude-skills#docs-to-notion",
+  "repository": "https://github.com/ccw7463/claude-skills",
+  "license": "MIT"
+}
