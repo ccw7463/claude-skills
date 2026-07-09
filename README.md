@@ -1,25 +1,31 @@
 # claude-skills
 
-ccw7463의 개인 [Claude Code](https://code.claude.com) 스킬 마켓플레이스.
-여러 레포·머신에서 같은 커스텀 스킬을 재사용하기 위한 단일 소스.
+여러 프로젝트·환경에서 재사용하는 개인 [Claude Code](https://code.claude.com) 스킬 모음입니다.
+한 곳에서 관리하고, 필요한 곳에서 불러다 씁니다.
 
-## 포함된 플러그인
+## 스킬 목록
 
-| 플러그인 | 설명 |
+| 스킬 | 하는 일 |
 |---|---|
-| `docs-to-notion` | 로컬 `docs/` 마크다운을 지정한 노션 위치에 날짜별 페이지 → md당 하위 페이지로 업로드 |
+| `docs-to-notion` | 로컬 `docs/`의 마크다운을 지정한 Notion 위치에 날짜별 페이지 → 문서별 하위 페이지로 정리해서 올려줍니다 |
 
-## 설치 (머신마다 1회)
+## 설치
+
+Claude Code에서 아래 두 줄을 실행하면 끝입니다.
 
 ```
 /plugin marketplace add ccw7463/claude-skills
 /plugin install docs-to-notion@claude-skills
 ```
 
-## 자동 로드 (권장, 프로젝트별) — 방식 B
+이제 `/docs-to-notion` 으로 스킬을 쓸 수 있습니다.
 
-각 프로젝트의 `.claude/settings.json`에 아래를 추가하면, 그 레포를 여는 어느 머신에서든
-세션 시작 시 마켓플레이스를 받아 플러그인을 자동 활성화한다 (첫 실행 시 네트워크 필요).
+> 새 환경(컨테이너 등)에서는 위 설치를 한 번씩 다시 해주면 됩니다.
+
+## 프로젝트에서 자동으로 켜지게 하기 (선택)
+
+매번 설치하기 번거롭다면, 프로젝트의 `.claude/settings.json`에 아래를 넣어 두세요.
+그 프로젝트를 열 때마다 자동으로 활성화됩니다.
 
 ```json
 {
@@ -34,14 +40,22 @@ ccw7463의 개인 [Claude Code](https://code.claude.com) 스킬 마켓플레이�
 }
 ```
 
-설치 후 현재 세션에서 즉시 반영하려면 `/reload-plugins`, 아니면 세션 재시작.
+현재 세션에 바로 반영하려면 `/reload-plugins`, 아니면 세션을 다시 시작하세요.
 
 ## 구조
 
 ```
 claude-skills/
-├── .claude-plugin/marketplace.json          # 마켓플레이스 카탈로그
+├── .claude-plugin/marketplace.json          # 스킬 카탈로그
 └── docs-to-notion/
-    ├── .claude-plugin/plugin.json           # 플러그인 매니페스트
+    ├── .claude-plugin/plugin.json           # 플러그인 정보
     └── skills/docs-to-notion/SKILL.md       # 스킬 본문
+```
+
+## 스킬을 고쳤다면
+
+`SKILL.md`를 수정한 뒤 커밋·푸시하면, 다른 환경에서도 반영됩니다.
+
+```
+git add -A && git commit -m "update docs-to-notion" && git push
 ```
