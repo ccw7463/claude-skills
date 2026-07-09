@@ -31,7 +31,8 @@ Claude Code에서 아래 두 줄을 실행하면 끝입니다.
 {
   "extraKnownMarketplaces": {
     "claude-skills": {
-      "source": { "source": "github", "repo": "ccw7463/claude-skills" }
+      "source": { "source": "github", "repo": "ccw7463/claude-skills" },
+      "autoUpdate": true
     }
   },
   "enabledPlugins": {
@@ -40,7 +41,19 @@ Claude Code에서 아래 두 줄을 실행하면 끝입니다.
 }
 ```
 
+`"autoUpdate": true` 를 넣어 두면 세션을 다시 시작할 때마다 최신 버전을 자동으로 받아옵니다.
 현재 세션에 바로 반영하려면 `/reload-plugins`, 아니면 세션을 다시 시작하세요.
+
+## 최신 버전으로 업데이트
+
+이미 설치한 뒤 새 버전이 올라왔다면 (자동 업데이트를 안 켠 경우):
+
+```
+/plugin marketplace update claude-skills
+```
+
+그다음 세션을 다시 시작하면 최신 버전이 적용됩니다. (`/reload-plugins` 는 로컬 캐시만
+다시 읽으므로, 새 버전을 받으려면 위 `marketplace update` 를 먼저 실행해야 합니다.)
 
 ## 구조
 
