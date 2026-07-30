@@ -1,0 +1,11 @@
+{
+  "name": "docs-to-jira",
+  "description": "로컬 작업내역 마크다운을 Jira 티켓 + Tempo 워크로그로 정리해서 기록",
+  "version": "1.0.0",
+  "author": {
+    "name": "ccw7463"
+  },
+  "homepage": "https://github.com/ccw7463/claude-skills#docs-to-jira",
+  "repository": "https://github.com/ccw7463/claude-skills",
+  "license": "MIT"
+}
