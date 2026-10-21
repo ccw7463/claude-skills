@@ -9,6 +9,7 @@
 |---|---|
 | `docs-to-notion` | 로컬 `docs/`의 마크다운을 지정한 Notion 위치에 날짜별 페이지 → 문서별 하위 페이지로 정리해서 올려줍니다 |
 | `docs-to-jira` | 같은 마크다운을 요약해 Jira 티켓을 만들고 Tempo 워크로그 기록 + 완료 처리까지 해줍니다 |
+| `kdl-template` | KDL 명세서 디자인(남색 표지·장 머리말·파란 표·짙은 코드 블록)으로 Markdown 원고를 A4 PDF로 만들어 줍니다. pandoc·Docker·나눔 글꼴 필요 |
 
 > 둘은 역할이 갈립니다. **노션 = 원문 보관**, **Jira = 요약 티켓 + 공수**. 같은 `docs/`를 두 스킬에
 > 차례로 돌리면 됩니다.
@@ -21,9 +22,10 @@ Claude Code에서 아래를 실행하면 끝입니다.
 /plugin marketplace add ccw7463/claude-skills
 /plugin install docs-to-notion@claude-skills
 /plugin install docs-to-jira@claude-skills
+/plugin install kdl-template@claude-skills
 ```
 
-이제 `/docs-to-notion`, `/docs-to-jira` 로 스킬을 쓸 수 있습니다.
+이제 `/docs-to-notion`, `/docs-to-jira`, `/kdl-template` 로 스킬을 쓸 수 있습니다.
 
 > 새 환경(컨테이너 등)에서는 위 설치를 한 번씩 다시 해주면 됩니다.
 
@@ -42,7 +44,8 @@ Claude Code에서 아래를 실행하면 끝입니다.
   },
   "enabledPlugins": {
     "docs-to-notion@claude-skills": true,
-    "docs-to-jira@claude-skills": true
+    "docs-to-jira@claude-skills": true,
+    "kdl-template@claude-skills": true
   }
 }
 ```
@@ -72,6 +75,11 @@ claude-skills/
 └── docs-to-jira/
     ├── .claude-plugin/plugin.json
     └── skills/docs-to-jira/SKILL.md
+└── kdl-template/
+    ├── .claude-plugin/plugin.json
+    └── skills/kdl-template/
+        ├── SKILL.md
+        └── template/                        # 원고 견본·CSS·pandoc 템플릿·build.sh·README
 ```
 
 ## 스킬을 고쳤다면

@@ -1,0 +1,194 @@
+/* KDL 명세서 디자인(남색 표지, 장 머리말, 파란 표 머리, 짙은 코드 블록) — 공용 PDF 문서 템플릿.
+   빌드: build.sh (pandoc → HTML → headless Chromium). 글꼴은 호스트 나눔스퀘어·나눔고딕코딩.
+   문서별 값(꼬리말 문구·버전, 표지 문구)은 원고 front matter에서 manual.html5가 주입한다. 이 파일에는 넣지 않는다. */
+:root {
+  --navy: #13213a;
+  --ink: #1f2a3c;
+  --muted: #6b7686;
+  --blue: #2463b0;
+  --blue-deep: #1d4f93;
+  --line: #d9e1ec;
+  --zebra: #f4f7fb;
+  --code-bg: #111a2c;
+}
+
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+  @bottom-left {
+    content: ""; /* manual.html5가 front matter의 footer(없으면 title)와 version으로 덮어쓴다 */
+    font-family: "NanumSquare", sans-serif; font-size: 7.5pt; color: #8a94a3;
+    border-top: 0.25mm solid #c8d2df; vertical-align: top; padding-top: 2.5mm;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: "NanumSquare", sans-serif; font-size: 7.5pt; color: #8a94a3;
+    border-top: 0.25mm solid #c8d2df; vertical-align: top; padding-top: 2.5mm;
+  }
+}
+@page :first {
+  margin: 0;
+  @bottom-left { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+
+html {
+  font-family: "NanumSquare", "Noto Sans CJK KR", sans-serif;
+  font-size: 9.6pt; line-height: 1.7; color: var(--ink);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+body { margin: 0 !important; padding: 0 !important; max-width: none !important; font-size: inherit; color: var(--ink); background: #fff; }
+p { margin: 0 0 3mm; }
+strong { font-weight: 700; color: var(--navy); }
+hr, #TOC, nav, header#title-block-header { display: none; }
+
+/* ---------- 표지 ---------- */
+/* 장식 원은 표지와 같은 크기의 인라인 SVG로 그린다(벡터, 단색+투명도). 페이지 경계를 넘는 ::before/::after는 Chromium 인쇄에서
+   조각나 각진 모양이 됐고, radial-gradient는 PDF 뷰어마다 색·경계가 다르게 보였다(2026-10-20). 두 원은 대칭(반지름 45mm). */
+.cover {
+  position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page;
+  background: linear-gradient(155deg, #121d33 0%, #172d52 45%, #1d5cc2 100%);
+  color: #fff; text-align: center;
+}
+.cover-deco { position: absolute; left: 0; top: 0; width: 210mm; height: 297mm; }
+.cover-brand {
+  position: absolute; left: 28mm; top: 34mm; text-align: left;
+  font-size: 8pt; letter-spacing: 0.35em; color: #b9c8e2;
+}
+.cover-brand::before {
+  content: ""; display: block; width: 20mm; height: 0.5mm; background: #4c8df0; margin-bottom: 5mm;
+}
+.cover-main { position: absolute; left: 0; right: 0; top: 100mm; }
+.cover-pill {
+  display: inline-block; padding: 2.4mm 9mm; border: 0.3mm solid rgba(255,255,255,0.45);
+  border-radius: 10mm; background: rgba(255,255,255,0.10);
+  font-size: 7.5pt; letter-spacing: 0.32em; color: #dbe6f7;
+}
+.cover-title { margin-top: 15mm; font-size: 30pt; font-weight: 700; letter-spacing: -0.01em; }
+.cover-sub { margin-top: 3mm; font-size: 11.5pt; color: #d3def0; }
+.cover-partner {
+  display: inline-block; margin-top: 9mm; padding: 2.6mm 8mm; border-top: 0.3mm solid rgba(255,255,255,0.35);
+  border-bottom: 0.3mm solid rgba(255,255,255,0.35); font-size: 11pt; font-weight: 700; letter-spacing: 0.02em; color: #ffffff;
+}
+.cover-partner span { margin: 0 3mm; color: #8fb6f5; font-weight: 400; }
+.cover-version {
+  display: block; width: fit-content; margin: 12mm auto 0; padding: 2.4mm 7mm; border-radius: 2.5mm;
+  background: rgba(255,255,255,0.18); font-size: 11pt; font-weight: 700;
+}
+.cover-date { margin-top: 5mm; font-size: 8.5pt; color: #b9c8e2; }
+.cover-foot {
+  position: absolute; left: 0; right: 0; bottom: 22mm;
+  font-size: 7.5pt; letter-spacing: 0.35em; color: #b9c8e2;
+}
+
+/* ---------- 장 머리말 ---------- */
+.chapter { break-before: page; }
+.eyebrow {
+  display: block; margin: 0 0 2mm; font-size: 8pt; letter-spacing: 0.22em;
+  color: var(--blue); font-weight: 700;
+}
+h1.chapter-title, .chapter-title {
+  font-size: 22pt; font-weight: 700; color: var(--navy); letter-spacing: -0.01em;
+  margin: 0 0 7mm; padding-bottom: 4mm; border-bottom: 0.5mm solid var(--blue);
+}
+h3 {
+  font-size: 12.5pt; font-weight: 700; color: var(--blue-deep);
+  margin: 8mm 0 3mm; break-after: avoid;
+}
+h4 { font-size: 10.5pt; color: var(--navy); margin: 5mm 0 2mm; break-after: avoid; }
+
+/* ---------- 목차 ---------- */
+.toc { list-style: none; padding: 0; margin: 1mm 0 6mm; }
+.toc li {
+  display: flex; align-items: baseline; padding: 2.1mm 1mm;
+  border-bottom: 0.25mm solid var(--line);
+}
+.toc .n { width: 14mm; color: var(--blue); font-size: 11pt; font-weight: 700; }
+.toc .t { flex: 1; font-size: 10pt; color: var(--ink); }
+.toc .d { font-size: 8pt; color: #8a94a3; }
+
+/* ---------- 안내 상자 ---------- */
+.note {
+  margin: 3mm 0 4mm; padding: 3.5mm 5mm; border-left: 1mm solid var(--blue);
+  background: #eaf2fd; border-radius: 0 2mm 2mm 0; break-inside: avoid;
+}
+.note p { margin: 0; }
+.note strong { display: block; color: var(--blue-deep); margin-bottom: 0.8mm; }
+.note-warm { border-left-color: #f0a031; background: #fff5e8; }
+.note-warm strong { color: #9a5b06; }
+
+/* ---------- 엔드포인트 ---------- */
+.endpoint {
+  display: flex; align-items: center; gap: 4mm; margin: 2mm 0 5mm; padding: 5mm 6mm;
+  background: var(--blue-deep); border-radius: 3mm; break-inside: avoid;
+}
+.endpoint .method {
+  padding: 1.2mm 3.5mm; border-radius: 1.5mm; background: #4c96f5; color: #fff;
+  font-size: 8.5pt; font-weight: 700;
+}
+.endpoint code { color: #fff; background: none; font-size: 11pt; }
+
+/* ---------- 표 ---------- */
+table {
+  width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 8.6pt; line-height: 1.55;
+  break-inside: auto;
+}
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th {
+  background: #2a5ba7; color: #fff; font-weight: 700; text-align: left;
+  padding: 2.6mm 3mm;
+}
+td { padding: 2.4mm 3mm; border-bottom: 0.25mm solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--zebra); }
+
+/* ---------- 코드 ---------- */
+code {
+  font-family: "NanumGothicCoding", "DejaVu Sans Mono", monospace; font-size: 8.4pt;
+  color: #1d5aa8;
+}
+pre {
+  margin: 2mm 0 5mm; padding: 4.5mm 5.5mm; background: var(--code-bg); color: #e3eaf5;
+  border-radius: 3mm; font-size: 7.9pt; line-height: 1.6;
+  white-space: pre-wrap; word-break: break-all; break-inside: avoid;
+}
+pre code { color: inherit; font-size: inherit; background: none; }
+/* pandoc 구문 강조를 끄고 단색으로 둔다(명세서 코드 블록과 같게). */
+pre code span { color: inherit !important; font-style: normal !important; font-weight: normal !important; }
+
+ul, ol { margin: 0 0 4mm; padding-left: 5.5mm; break-inside: avoid; }
+li { margin: 1mm 0; }
+
+/* ---------- 변경 이력 쪽 ---------- */
+.history-page table td:first-child { white-space: nowrap; font-weight: 700; color: var(--navy); }
+.history-page table td:nth-child(2) { white-space: nowrap; }
+.history-page table td:last-child { white-space: nowrap; }
+
+/* 구성도(인라인 SVG 시퀀스 다이어그램) */
+figure.diagram { margin: 3mm 0 6mm; break-inside: avoid; }
+figure.diagram svg { width: 100%; height: auto; display: block; }
+figure.diagram figcaption { margin-top: 2mm; font-size: 8pt; color: var(--muted); text-align: center; }
+.sq-box { fill: var(--blue-deep); }
+.sq-name { fill: #fff; font-size: 13px; font-weight: 700; text-anchor: middle; }
+.sq-sub { fill: #d3e0f2; font-size: 10px; text-anchor: middle; font-family: "NanumGothicCoding", "DejaVu Sans Mono", monospace; }
+.sq-life { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.sq-act { fill: #e3ecf8; stroke: var(--blue); stroke-width: 1; }
+.sq-msg { stroke: var(--blue); stroke-width: 1.6; }
+.sq-ret { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 5 3; }
+.sq-head { fill: var(--blue); }
+.sq-head-ret { fill: var(--muted); }
+.sq-label { fill: var(--ink); font-size: 11px; text-anchor: middle; }
+.sq-note { fill: var(--blue-deep); font-size: 11px; font-weight: 700; }
+
+/* 쪽 사이에서 나누지 않을 묶음(제목+표) */
+.keep { break-inside: avoid; }
+.keep table { break-inside: avoid; }
+
+/* 첫 열(구분)을 한 줄로 */
+.nowrap1 td:first-child, .nowrap1 th:first-child { white-space: nowrap; }
+
+/* 한 쪽보다 긴 코드 블록은 쪽을 넘겨 이어 쓴다 */
+.split pre { break-inside: auto; }
+
+/* 앞 세 열(필드·형식·필수)을 한 줄로 */
+.nowrap3 td:nth-child(-n+3), .nowrap3 th:nth-child(-n+3) { white-space: nowrap; }
