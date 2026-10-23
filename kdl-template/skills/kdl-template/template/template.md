@@ -52,6 +52,7 @@ issued: 2026-10-20 (KST)                # 표지 날짜(쓴 그대로 나온다)
     <li><span class="n">01</span><span class="t">시스템 구성</span><span class="d">구성 요소 · 포트</span></li>
     <li><span class="n">02</span><span class="t">API 연동</span><span class="d">요청 · 응답 · 오류 코드</span></li>
   </ol>
+  <div class="note"><strong>명령 상자 읽는 법</strong>명령은 HTML판의 [복사] 버튼이나 <code>commands.txt</code>에서 복사합니다(PDF에서 복사하면 뷰어에 따라 줄바꿈이 섞입니다). <code>\</code>로 끝나는 줄은 다음 줄과 이어지는 한 명령이고, “출력 예”는 정상일 때의 결과입니다.</div>
   <div class="note note-warm"><strong>문서 기준</strong>경로와 포트는 기본 구성 값이며, 서버의 실제 값은 <code>.env</code>를 따릅니다.</div>
 </section>
 ```
@@ -116,11 +117,39 @@ issued: 2026-10-20 (KST)                # 표지 날짜(쓴 그대로 나온다)
 
 ### 서비스 구동
 
-```bash
+명령 상자에는 `$` 없이 명령만 씁니다. 바로 아래에 `출력 예` 문단과 출력 상자를 두고, 명령과 출력을 `::: keep`으로
+묶어 쪽 사이에서 나뉘지 않게 합니다. 한 줄이 길면 줄 끝 `\`로 나눕니다(PDF 코드 상자에서 자동 줄바꿈되면 복사한
+명령이 끊깁니다). HTML판에서는 명령 상자에만 [복사] 버튼이 붙습니다.
+
+::: keep
+```text
 cd /opt/sample/app
 docker compose up -d
-docker compose ps
+docker compose ps --format 'table {{.Name}}\t{{.Status}}'
 ```
+
+출력 예
+
+```text
+NAME           STATUS
+sample-api     Up 10 seconds
+sample-model   Up 12 seconds
+```
+:::
+
+::: keep
+```text
+curl -s -X POST http://localhost:18080/api/v1/run \
+  -F file=@sample.png \
+  -F target_schema='{"items": ["name", "value"]}'
+```
+
+출력 예
+
+```text
+{"status": "success", "result": {"documentTitle": "샘플 문서", "items": [...]}, "elapsed_ms": 1234}
+```
+:::
 :::
 
 ::: chapter

@@ -1,0 +1,66 @@
+<!-- kdl-template HTML판: build.sh가 인쇄용 HTML의 </body> 앞에 넣는다(codeblocks.py html).
+     명령 상자마다 [복사] 버튼, 화면에서 A4 폭 가운데 배치. 폐쇄망에서 파일로 열어도 동작하도록 외부 자원 없음. -->
+<style>
+pre { position: relative; }
+.copy-btn {
+  position: absolute; top: 2.2mm; right: 2.2mm; padding: 1mm 3mm; border: 0; border-radius: 1.5mm;
+  background: #2f6fd6; color: #fff; font: 700 8pt "NanumSquare", sans-serif; cursor: pointer; opacity: .9;
+}
+.copy-btn:hover { opacity: 1; }
+.copy-btn.done { background: #2e9d5b; }
+@media print { .copy-btn { display: none; } }
+/* 화면에서는 A4 폭 문서처럼 가운데 둔다(인쇄는 템플릿 그대로). */
+@media screen {
+  html { background: #e9edf3 !important; }
+  body { width: 210mm; margin: 8mm auto !important; box-shadow: 0 2mm 8mm rgba(16, 32, 64, .18); }
+  .cover { margin: 0 !important; }
+  .chapter { padding: 14mm 18mm 10mm !important; }
+}
+</style>
+<script>
+(function () {
+  var OUTPUT_LABEL = "출력 예";
+  function label(el) { return el.textContent.trim().replace(/^[*_\s]+|[*_\s:：]+$/g, ""); }
+  function isOutput(pre) {
+    var prev = pre.previousElementSibling;
+    return !!prev && prev.tagName === "P" && label(prev) === OUTPUT_LABEL;
+  }
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text; area.setAttribute("readonly", "");
+    area.style.position = "fixed"; area.style.top = "0"; area.style.opacity = "0";
+    document.body.appendChild(area); area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+  function copy(text, button) {
+    function done(ok) {
+      button.textContent = ok ? "복사됨" : "복사 실패";
+      button.classList.toggle("done", ok);
+      setTimeout(function () { button.textContent = "복사"; button.classList.remove("done"); }, 1500);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+  // 원고의 "명령 상자 읽는 법" 안내에 HTML판 전용 문장을 덧붙인다(PDF에는 안 나온다).
+  document.querySelectorAll(".note").forEach(function (note) {
+    var title = note.querySelector("strong");
+    if (title && title.textContent.trim() === "명령 상자 읽는 법") {
+      note.appendChild(document.createTextNode(" 이 HTML 문서에서는 명령 상자 오른쪽 위 [복사] 버튼으로 복사할 수 있습니다."));
+    }
+  });
+  document.querySelectorAll("pre").forEach(function (pre) {
+    if (isOutput(pre)) return;
+    var text = (pre.querySelector("code") || pre).textContent.replace(/\n$/, "");  // 버튼을 붙이기 전에 읽는다
+    var button = document.createElement("button");
+    button.type = "button"; button.className = "copy-btn"; button.textContent = "복사";
+    button.addEventListener("click", function () { copy(text, button); });
+    pre.appendChild(button);
+  });
+})();
+</script>

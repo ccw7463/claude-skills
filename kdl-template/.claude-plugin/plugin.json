@@ -1,7 +1,7 @@
 {
   "name": "kdl-template",
   "description": "KDL 명세서 디자인(남색 표지·장 머리말·파란 표·짙은 코드 블록) 문서 PDF 템플릿과 빌드",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "ccw7463"
   },

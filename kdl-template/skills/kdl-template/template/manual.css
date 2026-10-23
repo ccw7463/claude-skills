@@ -153,7 +153,7 @@ pre {
   white-space: pre-wrap; word-break: break-all; break-inside: avoid;
 }
 pre code { color: inherit; font-size: inherit; background: none; }
-/* pandoc 구문 강조를 끄고 단색으로 둔다(명세서 코드 블록과 같게). */
+/* build.sh가 pandoc 구문 강조를 끈다(--no-highlight). 강조 span이 생겨도 단색으로 둔다(명세서 코드 블록과 같게). */
 pre code span { color: inherit !important; font-style: normal !important; font-weight: normal !important; }
 
 ul, ol { margin: 0 0 4mm; padding-left: 5.5mm; break-inside: avoid; }
