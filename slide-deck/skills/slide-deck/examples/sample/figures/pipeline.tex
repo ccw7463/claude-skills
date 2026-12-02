@@ -1,0 +1,30 @@
+\begin{tikzpicture}[deck]
+  \foreach \i/\t/\d/\f [count=\k from 0] in {
+      1/질의 재작성/{맥락 반영 · 약어 확장}/원문 질의 사용,
+      2/검색/{dense + BM25 · top-50}/BM25 단독,
+      3/리랭크/{cross-encoder · top-5}/검색 순위 유지,
+      4/생성/{근거 인용 · 스트리밍}/소형 모델 폴백,
+      5/검증/{인용 일치 · PII 필터}/응답 차단} {
+    \node[box, minimum width=40mm, minimum height=13mm] (s\i) at (\k*4.75,0) {\two{\t}{\d}};
+    \node[num] at (s\i.north west) {\i};
+    \node[ghost, minimum width=40mm, minimum height=7mm, font=\dkS] (f\i) at (\k*4.75,-2.1) {\f};
+    \draw[weak] (s\i) -- (f\i);
+  }
+  \foreach \a/\b in {1/2,2/3,3/4,4/5} \draw[flow] (s\a) -- (s\b);
+  \node[glabel, anchor=east] at ([xshift=-3mm]f1.west) {실패 시};
+
+  % ---- latency budget, to scale (1 cm = 57 ms)
+  \coordinate (o) at (-2,-4.3);
+  \node[glabel, anchor=south west] at ([yshift=1.5mm]o) {지연 예산 · p50 합계 1.31 s};
+  \foreach \x/\w/\st/\lab in {
+      0/2.11/tint/120,
+      2.11/1.40/soft/80,
+      3.51/2.63/tint/150,
+      6.14/15.80/solid/{생성 900 ms · 69\%},
+      21.94/1.06/tint/60} {
+    \node[\st, minimum width=\w cm, minimum height=6mm, inner sep=0pt, rounded corners=0pt,
+          anchor=north west, font=\dkS] at ([xshift=\x cm]o) {\lab};
+  }
+  \foreach \x/\l in {0/0, 8.77/0.5, 17.54/1.0, 23/1.31}
+    \node[note, anchor=north] at ([xshift=\x cm, yshift=-7.5mm]o) {\l\,s};
+\end{tikzpicture}

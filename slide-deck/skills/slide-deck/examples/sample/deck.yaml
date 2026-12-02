@@ -1,0 +1,26 @@
+# slide-deck 예시 원고. build: python <skill>/scripts/build.py deck.yaml --preview
+title: 사내 문서 RAG 챗봇
+subtitle: 설계 검토
+sections:
+  - title: 시스템 구성
+    slides:
+      - label: 전체 구조
+        heading: 색인 · 응답 · 운영의 세 흐름으로 나눈다
+        lead: 검색 품질은 색인 단계에서, 응답 품질은 리랭크와 인용 검증에서 결정된다
+        bullets:
+          - 색인은 **오프라인 배치**로 돌리고 응답 경로와 장애를 분리한다
+          - 운영 로그가 평가셋으로 돌아와 프롬프트와 청킹 규칙을 고치는 **닫힌 고리**를 만든다
+        figure: figures/architecture.tex
+      - label: 요청 처리 흐름
+        heading: 한 요청은 다섯 단계를 거치고, 단계마다 폴백이 있다
+        lead: 지연의 69%는 생성 단계이므로 앞 단계 최적화보다 스트리밍과 모델 선택이 먼저다
+        bullets:
+          - 어느 단계가 실패해도 **응답은 나간다**. 검증 실패만 응답을 막는다
+          - 리랭크는 150 ms를 쓰지만 근거 포함률을 가장 크게 올린다
+        figure: figures/pipeline.tex
+  - title: 검색 품질
+    slides:
+      - label: 검색 방식 비교
+        heading: 하이브리드 검색과 리랭크를 기본으로 한다
+        lead: 지연 230 ms와 인덱스 2종 운영을 감수하고 **Recall@5 0.88**을 얻는다
+        figure: figures/comparison.tex

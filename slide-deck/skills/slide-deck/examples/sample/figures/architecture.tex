@@ -1,0 +1,37 @@
+\begin{tikzpicture}[deck]
+  \tikzset{box/.append style={minimum width=36mm, minimum height=11mm}, pill/.append style={minimum width=36mm}}
+  % ---- row 1: offline indexing
+  \node[box]    (src)   at (0,0)     {\two{문서 원본}{Confluence · Drive · PDF}};
+  \node[box]    (parse) at (4.7,0)   {\two{파서}{레이아웃 분석 · OCR}};
+  \node[box]    (chunk) at (9.4,0)   {\two{청킹}{512 tok · overlap 64}};
+  \node[box]    (embed) at (14.1,0)  {\two{임베딩}{bge-m3 · 1024d}};
+  \node[store]  (vdb)   at (19.4,0)  {\two{벡터 DB}{pgvector · HNSW}};
+  % ---- row 2: online serving
+  \node[pill]   (user)  at (0,-3.1)    {사용자 질의};
+  \node[box]    (rew)   at (4.7,-3.1)  {\two{질의 재작성}{대화 맥락 반영}};
+  \node[accent] (retr)  at (9.4,-3.1)  {\two{하이브리드 검색}{dense + BM25}};
+  \node[box]    (rank)  at (14.1,-3.1) {\two{리랭커}{top-50 → top-5}};
+  \node[solid]  (llm)   at (19.4,-3.1) {\twoinv{LLM 생성}{근거 인용 포함}};
+  % ---- row 3: operations
+  \node[ghost]  (tune)  at (4.7,-6.2)  {\two{개선 반영}{프롬프트 · 청킹 규칙}};
+  \node[soft]   (eval)  at (9.4,-6.2)  {\two{오프라인 평가}{정답셋 200 · RAGAS}};
+  \node[soft]   (log)   at (14.1,-6.2) {\two{트레이스 로그}{질의 · 근거 · 응답}};
+  \node[pill]   (resp)  at (19.4,-6.2) {응답 + 출처};
+
+  \draw[flow] (src) -- (parse);   \draw[flow] (parse) -- (chunk);
+  \draw[flow] (chunk) -- (embed); \draw[flow] (embed) -- (vdb);
+  \draw[flow] (user) -- (rew);    \draw[flow] (rew) -- (retr);
+  \draw[flow] (retr) -- (rank);   \draw[flow] (rank) -- (llm);
+  \draw[hot]  (vdb.south) -- ++(0,-7.5mm) -| node[elabel, pos=0.25] {top-k 후보} (retr.north);
+  \draw[flow] (llm) -- (resp);
+  \draw[weak] (resp) -- (log);  \draw[weak] (log) -- (eval);  \draw[weak] (eval) -- (tune);
+
+  \begin{pgfonlayer}{background}
+    \node[group, fit=(src)(vdb)(llm |- src)] (g1) {};
+    \node[group, fit=(user)(llm)(vdb |- user)] (g2) {};
+    \node[group, fit=(tune)(resp)(src |- tune)] (g3) {};
+  \end{pgfonlayer}
+  \node[glabel, anchor=south west] at ([yshift=1.2mm]g1.north west) {INDEX · 오프라인 색인};
+  \node[glabel, anchor=south west] at ([yshift=1.2mm]g2.north west) {SERVE · 온라인 응답};
+  \node[glabel, anchor=south west] at ([yshift=1.2mm]g3.north west) {OPS · 평가와 개선};
+\end{tikzpicture}

@@ -1,3 +1,7 @@
 .DS_Store
 *.log
 node_modules/
+.deck-build/
+.prepare/
+__pycache__/
+slide-deck/skills/slide-deck/examples/**/*.pptx

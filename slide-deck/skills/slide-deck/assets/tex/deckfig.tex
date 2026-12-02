@@ -1,0 +1,85 @@
+% deckfig.tex — the one figure style for every diagram in a deck.
+% Style brief: minimalistic, elite, dense, no noise.
+%   - one typeface (Paperlogy), three sizes, two weights
+%   - ink + one accent (template navy/blue); grey only for secondary information
+%   - hairline strokes, small radii, flat fills; no shadows, gradients or icons
+% Loaded by the build wrapper; figure files contain only the picture itself.
+\usepackage{fontspec}
+\usepackage{tikz}
+\usepackage{array,booktabs}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,matrix,chains,
+  shapes.geometric,shapes.misc,decorations.pathreplacing}
+
+\setmainfont{Paperlogy-4Regular.ttf}[Path=fonts/,BoldFont=Paperlogy-6SemiBold.ttf]
+\newfontfamily\dkMedium{Paperlogy-5Medium.ttf}[Path=fonts/]
+
+% ---- palette (matches the slide template) ----------------------------------
+\definecolor{dkInk}{HTML}{161A2E}   % text, primary strokes
+\definecolor{dkNavy}{HTML}{131B6F}  % solid emphasis
+\definecolor{dkBlue}{HTML}{0052F4}  % the single accent
+\definecolor{dkSky}{HTML}{82AAFA}   % accent, light
+\definecolor{dkTint}{HTML}{EAF0FE}  % accent, wash
+\definecolor{dkMute}{HTML}{7A8194}  % secondary text
+\definecolor{dkHair}{HTML}{CDD3E0}  % hairlines, group borders
+\definecolor{dkFill}{HTML}{F5F6FA}  % neutral wash
+\definecolor{dkRed}{HTML}{C9304A}   % failure / risk only, used sparingly
+
+% ---- type scale (bp = PowerPoint points) -----------------------------------
+\newcommand{\dkS}{\fontsize{7.5bp}{9.5bp}\selectfont}   % annotations, edge labels
+\newcommand{\dkM}{\fontsize{9bp}{11.5bp}\selectfont}    % node text (default)
+\newcommand{\dkL}{\fontsize{11bp}{14bp}\selectfont}     % in-figure headings
+% two-line node: \two{Name}{detail}
+\newcommand{\two}[2]{\textbf{#1}\\[-0.5bp]{\dkS\color{dkMute}#2}}
+% same, for dark (solid) nodes
+\newcommand{\twoinv}[2]{\textbf{#1}\\[-0.5bp]{\dkS\color{dkSky}#2}}
+% tabular numerals / code-ish tokens in running text
+\newcommand{\kw}[1]{{\dkMedium\color{dkBlue}#1}}
+
+\setlength{\heavyrulewidth}{0.8bp}
+\setlength{\lightrulewidth}{0.4bp}
+\setlength{\cmidrulewidth}{0.4bp}
+
+\pgfdeclarelayer{background}
+\pgfsetlayers{background,main}
+
+\tikzset{
+  deck/.style={
+    font=\dkM, text=dkInk, draw=dkInk,
+    line width=0.6bp, line cap=round, line join=round,
+    >={Stealth[length=4.4bp,width=3.6bp]},
+    node distance=5mm and 9mm,
+  },
+  % ---- nodes ----
+  box/.style={draw=dkInk, fill=white, rounded corners=2bp, align=center,
+    minimum height=8mm, minimum width=24mm, inner xsep=3mm, inner ysep=1.5mm},
+  soft/.style={box, draw=none, fill=dkFill},
+  tint/.style={box, draw=none, fill=dkTint, text=dkNavy},
+  solid/.style={box, draw=none, fill=dkNavy, text=white},
+  accent/.style={box, draw=dkBlue, text=dkBlue},
+  ghost/.style={box, draw=dkMute, text=dkMute, dash pattern=on 2.4bp off 1.8bp},
+  risk/.style={box, draw=dkRed, text=dkRed},
+  store/.style={box, cylinder, shape border rotate=90, aspect=0.18,
+    minimum height=11mm, inner ysep=0.8mm},
+  pill/.style={box, rounded corners=4mm, minimum width=18mm},
+  % containers: draw with fit=(a)(b) on the background layer
+  group/.style={draw=dkHair, fill=none, rounded corners=3bp, inner sep=3.2mm},
+  groupfill/.style={group, draw=none, fill=dkFill},
+  % ---- text-only nodes ----
+  glabel/.style={font=\dkS\bfseries, text=dkMute, inner sep=0pt},
+  note/.style={font=\dkS, text=dkMute, align=left, inner sep=0pt},
+  head/.style={font=\dkL\bfseries, text=dkInk, inner sep=0pt},
+  tag/.style={font=\dkS\bfseries, text=dkBlue, inner sep=0pt},
+  num/.style={circle, fill=dkNavy, text=white, font=\dkS\bfseries,
+    inner sep=0pt, minimum size=4.4mm},
+  % ---- edges ----
+  flow/.style={->, draw=dkInk},
+  hot/.style={->, draw=dkBlue, line width=0.9bp},
+  weak/.style={->, draw=dkMute, dash pattern=on 2.4bp off 1.8bp},
+  link/.style={-, draw=dkHair},
+  elabel/.style={font=\dkS, text=dkMute, fill=white, inner sep=1.4bp},
+  % ---- tables drawn as matrices ----
+  grid/.style={matrix of nodes, nodes in empty cells,
+    row sep=0pt, column sep=0pt,
+    nodes={font=\dkM, anchor=center, align=center, minimum height=7mm,
+      inner xsep=3mm, text depth=0.25ex, text height=1.6ex}},
+}

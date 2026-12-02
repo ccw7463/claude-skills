@@ -1,0 +1,17 @@
+\begin{tikzpicture}[deck]
+  \node[inner sep=0pt] {%
+    \renewcommand{\arraystretch}{1.7}%
+    \newcolumntype{C}{>{\centering\arraybackslash}p{4.6cm}}%
+    \begin{tabular}{@{}p{4.4cm}CCC@{}}
+      \toprule
+      & \textbf{Dense 단독} & \textbf{BM25 단독} & \textbf{\color{dkBlue}하이브리드 + 리랭크} \\
+      \midrule
+      Recall@5            & 0.71   & 0.64   & \textbf{\color{dkBlue}0.88} \\
+      정답 근거 포함률    & 68\%   & 61\%   & \textbf{\color{dkBlue}86\%} \\
+      고유명사 · 코드 질의 & 약함   & 강함   & 강함 \\
+      의미 유사 질의      & 강함   & 약함   & 강함 \\
+      검색 지연 (p50)     & 45 ms  & 20 ms  & 230 ms \\
+      운영 복잡도         & 낮음   & 낮음   & \textcolor{dkRed}{높음 · 인덱스 2종} \\
+      \bottomrule
+    \end{tabular}};
+\end{tikzpicture}
