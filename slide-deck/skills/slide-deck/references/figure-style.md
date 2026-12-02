@@ -60,6 +60,9 @@
          pill/.append style={minimum width=36mm}}
 ```
 
+그림 안에서 새 스타일을 만들 때 TikZ가 이미 쓰는 키 이름(`in`, `out`, `at`, `to`, `left`, `right`, `above`, `below`,
+`step`, `shape`, `text` 등)은 피한다. 컴파일이 실패한다. `inp`, `st`, `seg`, `bar`처럼 겹치지 않는 이름을 쓴다.
+
 ## 선 스타일
 
 | 스타일 | 모양 | 뜻 |
