@@ -6,6 +6,7 @@ from pathlib import Path
 
 import fitz
 
+import figshapes
 from layout import ASSETS, PT
 
 WRAPPER = (
@@ -66,7 +67,7 @@ def compile_figure(src: Path, build: Path, tectonic: Path) -> dict:
         name = "img-%s%s" % (digest, ext)
         shutil.copyfile(src, figs / name)
         pix = fitz.Pixmap(str(src))
-        return dict(src=str(src), pdf=name, png=str(figs / name),
+        return dict(src=str(src), pdf=name, png=str(figs / name), vec=None,
                     w=pix.width / 150 * 2.54, h=pix.height / 150 * 2.54, vector=False)
 
     if ext == ".pdf":
@@ -93,5 +94,7 @@ def compile_figure(src: Path, build: Path, tectonic: Path) -> dict:
     page = doc[0]
     if not png.exists():
         page.get_pixmap(dpi=PNG_DPI, alpha=False).save(str(png))
-    return dict(src=str(src), pdf=pdf.name, png=str(png),
+    # .tex figures are also redrawn as editable PowerPoint shapes (see figshapes.py)
+    vec = figshapes.extract(pdf) if ext == ".tex" else None
+    return dict(src=str(src), pdf=pdf.name, png=str(png), vec=vec,
                 w=page.rect.width * PT, h=page.rect.height * PT, vector=True)

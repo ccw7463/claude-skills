@@ -157,7 +157,7 @@ def main():
             import render_pptx
 
             pptx = out_dir / (name + ".pptx")
-            render_pptx.render(slides, pptx)
+            render_pptx.render(slides, pptx, images_only=str(spec.get("pptx_figures", "")).lower() == "image")
             print("PPTX   : %s" % pptx)
         for w in warnings:
             print("WARNING: " + w)

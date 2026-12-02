@@ -18,6 +18,7 @@ description: >-
 | `references/figure-style.md` | **그림을 그리기 전에 반드시 읽는다.** 스타일 규칙과 TikZ 스타일 목록 |
 | `examples/sample/` | 동작하는 예시 원고와 그림 3종(구조도·파이프라인·비교표) |
 | `assets/` | 템플릿·배경·글꼴·그림 스타일. **고치지 않는다** |
+| `scripts/figshapes.py` | 그림 PDF를 PowerPoint 도형·텍스트로 옮기는 변환기(빌드가 자동 호출) |
 | `scripts/install_fonts.py` | PPTX를 PowerPoint로 열 기기에 페이퍼로지를 설치(빌드에는 불필요) |
 
 사전 조건은 Python 3.9 이상뿐이다. 관리자 권한도, PowerPoint도, LibreOffice도 필요 없다.
@@ -44,7 +45,7 @@ sections:
         lead: 검색 품질은 색인에서, 응답 품질은 리랭크에서 결정된다   # 회색 상자의 파란 한 문장. 선택
         bullets:                  # 선택. **굵게** 표기 가능
           - 색인은 **오프라인 배치**로 돌린다
-        figure: figures/architecture.tex   # 선택. .tex(권장) .pdf .png .jpg
+        figure: figures/architecture.tex   # 선택. .tex(권장, PPTX에서 편집 가능) .pdf .png .jpg
 ```
 
 - 쪽 번호는 자동이다(1 표지, 2 목차, 3부터 본문). 목차도 자동으로 만든다.
@@ -72,8 +73,13 @@ sections:
 
 ## 알아둘 점
 
-- PDF는 TeX가 직접 조판하고 PPTX는 템플릿을 채워 만든다. 배치와 그림은 같고, PPTX의 글은 편집 가능한
-  텍스트, 그림은 고해상도 이미지다. 그림을 고치려면 `.tex`를 고치고 다시 빌드한다.
+- PDF는 TeX가 직접 조판하고 PPTX는 템플릿을 채워 만든다. 배치와 그림은 같다.
+- PPTX에서는 글도 그림도 편집할 수 있다. `.tex` 그림은 PowerPoint 도형(사각형·둥근 사각형·타원·선·자유형)과
+  페이퍼로지 텍스트 상자로 다시 그려 `deck.figure` 그룹 하나로 들어간다. 화살표는 상자에 붙어 있지 않으므로
+  상자를 옮기면 화살표도 따로 옮긴다. **PowerPoint에서 고친 내용은 `.tex`에 반영되지 않고 다시 빌드하면
+  사라진다.** 남겨야 할 수정은 `.tex`를 고친다.
+- 그림을 이미지로 넣고 싶으면 슬라이드에 `figure_as: image`, 덱 전체는 맨 위에 `pptx_figures: image`를 쓴다.
+  `.png` `.jpg` `.pdf` 그림, 회전된 글자나 이미지가 든 그림은 자동으로 이미지로 들어간다.
 - 첫 빌드는 TeX 패키지를 내려받느라 1~2분 걸린다. 이후는 캐시를 쓴다. 인터넷이 막힌 서버에서는
   다른 기기의 캐시 폴더(`~/.cache/slide-deck`, Windows는 `%LOCALAPPDATA%\slide-deck`)를 옮기거나
   `SLIDE_DECK_TECTONIC`으로 tectonic 경로를 지정한다.

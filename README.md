@@ -9,7 +9,7 @@
 |---|---|
 | `docs-to-notion` | 로컬 `docs/`의 마크다운을 지정한 Notion 위치에 날짜별 페이지 → 문서별 하위 페이지로 정리해서 올려줍니다 |
 | `docs-to-jira` | 같은 마크다운을 요약해 Jira 티켓을 만들고 Tempo 워크로그 기록 + 완료 처리까지 해줍니다 |
-| `slide-deck` | 가로형 발표 자료를 고정 템플릿(남색 표지·목차·본문)과 TikZ 그림 스타일로 만들어 PPTX와 PDF를 함께 빌드합니다. 페이퍼로지 글꼴 동봉, Python 3.9+만 있으면 macOS·Windows·Linux에서 동작 |
+| `slide-deck` | 가로형 발표 자료를 고정 템플릿(남색 표지·목차·본문)과 TikZ 그림 스타일로 만들어 PPTX와 PDF를 함께 빌드합니다. PPTX의 그림은 편집 가능한 도형과 텍스트로 들어갑니다. 페이퍼로지 글꼴 동봉, Python 3.9+만 있으면 macOS·Windows·Linux에서 동작 |
 | `kdl-template` | KDL 명세서 디자인(남색 표지·장 머리말·파란 표·짙은 코드 블록)으로 Markdown 원고를 A4 PDF로 만들어 줍니다. 명령 상자마다 [복사] 버튼을 단 HTML판도 함께 만듭니다. pandoc·Docker·python3·나눔 글꼴 필요 |
 
 > 둘은 역할이 갈립니다. **노션 = 원문 보관**, **Jira = 요약 티켓 + 공수**. 같은 `docs/`를 두 스킬에

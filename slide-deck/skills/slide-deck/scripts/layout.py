@@ -299,7 +299,8 @@ def layout_content(slide, sec, figure, m, warn):
             scale = min(scale, FIG_MAX_UPSCALE)
         w, h = figure["w"] * scale, figure["h"] * scale
         placed = dict(x=region["x"] + (region["w"] - w) / 2, y=region["y"] + (region["h"] - h) / 2,
-                      w=w, h=h, scale=scale, **{k: figure[k] for k in ("pdf", "png", "src")})
+                      w=w, h=h, scale=scale, as_image=str(slide.get("figure_as", "")).lower() == "image",
+                      **{k: figure[k] for k in ("pdf", "png", "src", "vec")})
         out["figure"] = placed
         items.append(dict(kind="image", **placed))
     elif box is None:

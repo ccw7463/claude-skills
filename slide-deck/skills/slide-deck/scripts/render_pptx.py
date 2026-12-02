@@ -11,6 +11,7 @@ from pptx import Presentation
 from pptx.oxml.ns import qn
 from pptx.util import Cm
 
+import figshapes
 from layout import ASSETS, CONTENT, TOC
 
 STRONG_FACE = "Paperlogy 7 Bold"
@@ -135,7 +136,7 @@ def _toc(slide, model):
         _remove(proto)
 
 
-def _content(slide, model):
+def _content(slide, model, images_only=False):
     sh = _by_name(slide)
     c = CONTENT
     width = c["text_right"] - c["text_x"] + 0.51
@@ -192,11 +193,14 @@ def _content(slide, model):
 
     fig = model["figure"]
     if fig:
-        pic = slide.shapes.add_picture(fig["png"], Cm(fig["x"]), Cm(fig["y"]), Cm(fig["w"]), Cm(fig["h"]))
-        pic.name = "deck.figure"
+        if fig.get("vec") and not fig.get("as_image") and not images_only:
+            figshapes.emit(slide, fig, fig["vec"])  # editable shapes + text
+        else:
+            pic = slide.shapes.add_picture(fig["png"], Cm(fig["x"]), Cm(fig["y"]), Cm(fig["w"]), Cm(fig["h"]))
+            pic.name = "deck.figure"
 
 
-def render(slides, out_pptx: Path):
+def render(slides, out_pptx: Path, images_only=False):
     prs = Presentation(str(ASSETS / "template.pptx"))
     cover, toc, proto = prs.slides[0], prs.slides[1], prs.slides[2]
     for model in slides:
@@ -205,6 +209,6 @@ def render(slides, out_pptx: Path):
         elif model["kind"] == "toc":
             _toc(toc, model)
         else:
-            _content(_clone_slide(prs, proto), model)
+            _content(_clone_slide(prs, proto), model, images_only)
     _drop_slide(prs, 2)
     prs.save(str(out_pptx))
