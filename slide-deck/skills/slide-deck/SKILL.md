@@ -33,7 +33,7 @@ description: >-
 ## 원고 형식
 
 ```yaml
-title: 사내 문서 RAG 챗봇        # 표지 제목. 한 줄(약 12자 이내가 원래 크기)
+title: 사내 문서 RAG 챗봇        # 표지 제목. 한 줄. 약 10자를 넘으면 글자가 줄고 부제목도 같은 비율로 준다
 subtitle: 설계 검토              # 선택
 output: rag-design               # 선택. 출력 파일 이름(기본: yaml 파일 이름)
 sections:

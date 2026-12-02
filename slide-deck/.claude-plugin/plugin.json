@@ -1,7 +1,7 @@
 {
   "name": "slide-deck",
   "description": "가로형 발표 자료를 고정 템플릿과 TikZ 그림 스타일로 만들어 PPTX·PDF를 함께 빌드 (페이퍼로지, macOS·Windows·Linux)",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "ccw7463"
   },

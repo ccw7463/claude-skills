@@ -147,7 +147,9 @@ def layout_cover(spec, m, warn):
     c = COVER
     title, sub = str(spec.get("title", "")), str(spec.get("subtitle", "") or "")
     ts = fit_size(title, m, "extrabold", c["title_size"], c["title_min"], c["max_w"])
-    ss = fit_size(sub, m, "extrabold", c["sub_size"], c["sub_min"], c["max_w"])
+    # keep the title/subtitle hierarchy when a long title has been shrunk
+    sub_cap = max(c["sub_min"], int(ts * c["sub_size"] / c["title_size"]))
+    ss = fit_size(sub, m, "extrabold", min(c["sub_size"], sub_cap), c["sub_min"], c["max_w"])
     if m.width(title, "extrabold", ts) > c["max_w"]:
         warn("표지 제목이 너무 깁니다(최소 크기에서도 넘침): %r" % title)
     if sub and m.width(sub, "extrabold", ss) > c["max_w"]:
