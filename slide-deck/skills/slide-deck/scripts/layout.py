@@ -17,14 +17,13 @@ LINE = 1.2  # Paperlogy line height in em, as PowerPoint lays it out
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 FONT_FILES = {
-    "regular": "Paperlogy-4Regular.ttf",
     "medium": "Paperlogy-5Medium.ttf",
     "semibold": "Paperlogy-6SemiBold.ttf",
     "bold": "Paperlogy-7Bold.ttf",
     "extrabold": "Paperlogy-8ExtraBold.ttf",
 }
 # what **strong** text switches to
-STRONG = {"medium": "bold", "regular": "semibold", "semibold": "extrabold", "bold": "extrabold"}
+STRONG = {"medium": "bold", "semibold": "extrabold", "bold": "extrabold"}
 
 C_NAVY, C_BLUE, C_SKY = "141B70", "0052F4", "5071DC"
 C_GRAY, C_BLACK, C_WHITE, C_BOX, C_DOTS = "7F7F7F", "000000", "FFFFFF", "F5F5F5", "D9D9D9"
