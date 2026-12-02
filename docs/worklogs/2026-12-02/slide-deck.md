@@ -1,4 +1,4 @@
-# slide-deck 스킬 추가 (v0.1.0 → v0.2.2)
+# slide-deck 스킬 추가 (v0.1.0 → v0.2.3)
 
 ## 배경
 
@@ -47,10 +47,17 @@
 - 그림 본문을 4 Regular에서 5 Medium으로 올렸다. 기본은 5, 강조는 6 이상을 쓴다.
 - 쓰지 않는 1 Thin ~ 4 Regular 파일을 저장소에서 뺐다.
 
-### v0.2.2 — 디자인 원본 보관
+### v0.2.2 — 디자인 원본 보관 (`1fb4e05`)
 
 - 사용자가 준 원본 템플릿을 `tools/template-source.pptx`로 저장소에 넣었다. 빌드에는 쓰지 않고,
   디자인을 고쳐 `prepare_template.py`로 자산을 다시 만들 때의 출발점이다.
+
+### v0.2.3 — 두 번째 실사용에서 나온 그림 규칙
+
+studylog의 FDE Chapter 27(서버 하드웨어)로 12쪽 덱을 만들었다. 덱은 `workspace/decks/fde-ch27-server-hardware/`에 있다.
+
+- `figure-style.md`에 TeX 함정 세 가지를 추가했다: `~`는 공백으로 찍힌다, `--`는 줄표로 합쳐진다,
+  매크로 바로 뒤의 한글은 한 낱말로 읽혀 컴파일이 실패한다.
 
 ## 확인한 것
 
