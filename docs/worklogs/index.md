@@ -8,7 +8,7 @@ claude-skills 저장소에서 한 작업을 날짜별로 남긴다. 스킬 사�
 
 | 날짜 | 작업 |
 | --- | --- |
-| [2026-12-02](2026-12-02/slide-deck.md) | slide-deck 스킬 추가 (v0.1.0 → v0.2.1), 작업내역 폴더 도입 |
+| [2026-12-02](2026-12-02/slide-deck.md) | slide-deck 스킬 추가 (v0.1.0 → v0.2.2), 작업내역 폴더 도입 |
 | [2026-10-23](2026-10-23/kdl-template-html.md) | kdl-template v1.1.0: HTML판 [복사] 버튼, 구문 강조 끄기, 명령 줄 검사 |
 | [2026-10-21](2026-10-21/kdl-template.md) | kdl-template 스킬 추가 (v1.0.0) |
 | [2026-07-30](2026-07-30/docs-to-jira.md) | docs-to-jira 스킬 추가 (v1.0.0 → v1.1.0) |

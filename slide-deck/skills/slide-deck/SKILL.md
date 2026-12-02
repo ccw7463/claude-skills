@@ -85,3 +85,4 @@ sections:
   `SLIDE_DECK_TECTONIC`으로 tectonic 경로를 지정한다.
 - `.deck-build/`는 중간 산출물이다. `.gitignore`에 넣는다.
 - 디자인 템플릿을 바꿀 때만 `tools/prepare_template.py`를 쓴다(PowerPoint 필요, 파일 머리말 참고).
+  디자인 원본은 `tools/template-source.pptx`다. 이 파일을 고친 뒤 도구에 넘긴다. 빌드는 이 파일을 읽지 않는다.

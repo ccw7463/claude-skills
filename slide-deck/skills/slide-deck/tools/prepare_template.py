@@ -2,7 +2,10 @@
 
 Run this only when the slide design itself changes:
 
-    python scripts/build.py --run tools/prepare_template.py <designed.pptx>
+    python scripts/build.py --run tools/prepare_template.py tools/template-source.pptx
+
+tools/template-source.pptx is the original designed deck the current assets
+were made from. Edit it (or pass another .pptx) and rerun.
 
 It writes
   assets/template.pptx   3 slides (cover, toc, content) whose shapes carry
